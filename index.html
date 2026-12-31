@@ -101,8 +101,9 @@ h1 em{color:#f49bb0;font-style:italic}
   <p class="subtitle">The one that takes me back to us</p>
   <div class="song-card">
     <!-- Elvis Presley - Can't Help Falling In Love (Official Audio) -->
-    <iframe id="songFrame" src="https://www.youtube-nocookie.com/embed/vGJTaP6anOU" title="Elvis Presley - Can't Help Falling In Love" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe id="songFrame" src="https://www.youtube.com/embed/vGJTaP6anOU" title="Elvis Presley - Can't Help Falling In Love" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     <div class="song-title">Our song ♡</div>
+    <a class="btn light song-link" href="https://www.youtube.com/watch?v=vGJTaP6anOU" target="_blank" rel="noopener noreferrer">If the player doesn't load, open our song on YouTube ↗</a>
   </div>
   <button class="btn" onclick="go(4)">A message for you →</button>
 </div></section>
@@ -110,7 +111,9 @@ h1 em{color:#f49bb0;font-style:italic}
 <section class="page" id="p4"><div class="inner">
   <div class="eyebrow">A message for you · in words</div>
   <h1>Words I <em>meant</em> to say</h1>
-  <div class="letter">
+  <p class="subtitle" id="letterHint">A little letter, just for you. Tap to open it ♡</p>
+  <button class="btn light" id="letterOpenButton" onclick="openLetter()">Open my letter 💌</button>
+  <div class="letter" id="loveLetter" hidden>
     <h2>From my heart ♡</h2>
     <p>My Aru,</p>
     <p>12th July 2026 — I messaged you asking for the font of the story, and honestly, that was one of the best decisions ever.</p>
@@ -118,7 +121,7 @@ h1 em{color:#f49bb0;font-style:italic}
     <p>On 1st October 2026, we finally became official. You became my boyfriend, and even though it was long distance, my heart felt so sure about us. I kept longing to meet you, hug you, talk face to face and just be beside you.</p>
     <p>And then 30th October finally came. Meeting you felt so peaceful. Being in your arms felt like a place I could stay forever. Every date, every little outing and every memory after that became something I want to keep close to my heart.</p>
     <p>Now we're doing long distance again, missing each other every day, but still standing strong. I hope we keep choosing each other through all the miles and all the years ahead.</p>
-    <p>Thank you for being my favourite person and for making ordinary moments feel special. I love you, Manni. Here's to so much more of us.</p>
+    <p>Thank you for being my favourite person and for making ordinary moments feel special. I love you, Aru. Here's to so much more of us.</p>
     <p style="text-align:right;font:1.5rem Caveat">Yours, Manni ♡</p>
   </div>
   <button class="btn" onclick="go(5)">Next memory →</button>
@@ -131,7 +134,7 @@ h1 em{color:#f49bb0;font-style:italic}
     <div class="camera-screen" id="cameraScreen"><img id="cameraImage" src="camera/photo1.jpg" alt="Our camera memory"></div>
     <div class="camera-controls">
       <button class="round" onclick="previousMemory()" aria-label="Previous memory">‹</button>
-      <span id="cameraCount" class="small">01 / 05</span>
+      <span id="cameraCount" class="small">01 / 10</span>
       <button class="round" onclick="nextMemory()" aria-label="Next memory">›</button>
     </div>
   </div>
@@ -143,12 +146,12 @@ h1 em{color:#f49bb0;font-style:italic}
   <div class="eyebrow">Our 2027</div>
   <h1>I made a <em>wish</em></h1>
   <p class="subtitle">Three wishes for our 2027</p>
-  <div class="wish-heart" onclick="document.getElementById('wishText').hidden=false" role="button" aria-label="Open wishes">♥</div>
-  <p class="subtitle">Tap the heart to open them</p>
-  <div class="wishes" id="wishText" hidden>
-    <div class="wish">Both of us get the jobs we've been working so hard for.</div>
-    <div class="wish">More trips, more dates and finally getting to travel together.</div>
-    <div class="wish">Growing individually and together, and one day living in the same place.</div>
+  <div class="wish-heart" onclick="revealNextWish()" role="button" tabindex="0" aria-label="Tap to reveal the next wish" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealNextWish()}">♥</div>
+  <p class="subtitle" id="wishHint">Tap the heart for your first wish ♡</p>
+  <div class="wishes" id="wishText">
+    <div class="wish" id="wish1" hidden>Both of us get the jobs we've been working so hard for.</div>
+    <div class="wish" id="wish2" hidden>More trips, more dates and finally getting to travel together.</div>
+    <div class="wish" id="wish3" hidden>Growing individually and together, and one day living in the same place.</div>
   </div>
   <button class="btn" onclick="go(7)">One last thing →</button>
 </div></section>
@@ -172,6 +175,23 @@ h1 em{color:#f49bb0;font-style:italic}
 <script>
 let current=0;
 const total=8;
+let revealedWishes=0;
+function revealNextWish(){
+  if(revealedWishes<3){
+    revealedWishes++;
+    document.getElementById('wish'+revealedWishes).hidden=false;
+    document.getElementById('wishHint').textContent=revealedWishes<3 ? 'One more tap, one more wish ♡' : 'All three wishes, just for us ♡';
+  }else{
+    revealedWishes=0;
+    for(let i=1;i<=3;i++) document.getElementById('wish'+i).hidden=true;
+    document.getElementById('wishHint').textContent='Tap the heart for your first wish ♡';
+  }
+}
+function openLetter(){
+  document.getElementById('loveLetter').hidden=false;
+  document.getElementById('letterOpenButton').hidden=true;
+  document.getElementById('letterHint').textContent='Every word is meant for you ♡';
+}
 function go(n){
   current=Math.max(0,Math.min(total-1,n));
   document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===current));
