@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aru ♡ Manni | Our Little Forever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#650d22;--wine2:#390713;--cream:#f7e9d7;--pink:#ee7895;--gold:#e7b77d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 25%,#9b1b3b 0%,#650d22 48%,#330611 100%);color:var(--cream);font-family:"Cormorant Garamond",serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.page{min-height:100svh;display:none;align-items:center;justify-content:center;padding:42px 18px 70px;text-align:center;position:relative;overflow:hidden}
+.page.active{display:flex;animation:fade .65s ease}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.inner{width:min(760px,100%);position:relative;z-index:1}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.82rem;color:#f1c5c0;margin-bottom:12px}
+h1{font-size:clamp(2.7rem,8vw,5.3rem);line-height:.98;margin:10px 0 18px;font-weight:600}
+h1 em{color:#f49bb0;font-style:italic}
+.subtitle{font:clamp(1.35rem,4vw,2rem) "Caveat",cursive;color:#f5c4c8}
+.small{font:1.25rem "Caveat",cursive}
+.btn{border:1px solid #e8b7b6;background:linear-gradient(135deg,#a91b42,#720d2a);color:#fff4e8;border-radius:999px;padding:13px 25px;margin:12px 5px;box-shadow:0 8px 24px #25030c66;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.light{background:#f5e5d5;color:#6b1028;border:0}
+.vinyl{width:min(68vw,370px);aspect-ratio:1;border-radius:50%;margin:25px auto;background:repeating-radial-gradient(circle,#171719 0 3px,#29292b 4px 7px,#111 8px 10px);display:grid;place-items:center;box-shadow:0 15px 50px #16030a99;animation:spin 18s linear infinite}
+.label{width:40%;aspect-ratio:1;border-radius:50%;background:var(--cream);color:#77142b;border:5px double #9b2340;display:grid;place-items:center;font-size:clamp(1rem,4vw,1.7rem);font-weight:700;line-height:1.1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:35px 0}
+.gift{border:1px solid #e8a8ad66;background:#ffffff12;border-radius:18px;padding:20px 8px;min-height:145px;color:var(--cream)}
+.gift span{display:block;font-size:2.8rem;margin-bottom:9px}
+.gift p{font:1.25rem "Caveat",cursive;margin:0}
+.counter{color:#f5c6c8;margin-top:22px}
+.polaroids{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:28px auto;max-width:680px}
+.polaroid{background:#f7eadb;padding:9px 9px 30px;transform:rotate(-2deg);box-shadow:0 8px 20px #25030c77;color:#74152c}
+.polaroid:nth-child(2){transform:rotate(3deg);margin-top:22px}
+.polaroid:nth-child(3){transform:rotate(-1deg);margin-top:4px}
+.polaroid img{width:100%;height:180px;object-fit:cover;display:block;background:#d8c6b5}
+.polaroid span{display:block;font:1.15rem "Caveat",cursive;padding-top:7px}
+.song-card{background:#a72a46;border:1px solid #eaa3a7;border-radius:28px;padding:18px;max-width:500px;margin:25px auto;box-shadow:0 15px 40px #21030b77}
+.song-card iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+.song-title{font-size:2rem;font-weight:700;text-align:left;margin:12px 5px 0}
+.letter{background:linear-gradient(145deg,#f7e8d4,#e7d1b5);color:#6c172b;max-width:620px;margin:25px auto;padding:30px 25px;text-align:left;box-shadow:0 12px 35px #21030b77;line-height:1.55;font-size:1.2rem}
+.letter h2{text-align:center;font-size:2rem;margin:0 0 15px}
+.camera{max-width:600px;margin:24px auto;background:linear-gradient(145deg,#d64d70,#8c1836);border:8px solid #a92b4a;border-radius:30px;padding:20px;box-shadow:0 14px 35px #21030b88}
+.camera-screen{background:#171719;border:7px solid #29292c;border-radius:15px;min-height:280px;display:grid;place-items:center;overflow:hidden}
+.camera-screen img,.camera-screen video{width:100%;max-height:420px;object-fit:contain;display:block}
+.camera-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.round{width:45px;height:45px;border-radius:50%;border:1px solid #f7d6d8;background:#f4d8d5;color:#78142b;font-size:1.2rem}
+.wish-heart{font-size:clamp(7rem,28vw,12rem);color:#ed315c;text-shadow:5px 5px #f8e7d8,-5px -5px #f8e7d8;cursor:pointer;display:inline-block;transition:transform .25s}
+.wish-heart:hover{transform:scale(1.08)}
+.wishes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:25px auto;max-width:650px}
+.wish{background:#f6e5d7;color:#4d1020;border-radius:16px;padding:17px;font:1.4rem "Caveat",cursive;box-shadow:0 8px 20px #24030b55}
+.signature{font:1.6rem "Caveat",cursive;color:#f6c3cb;margin-top:22px}
+.nav{position:fixed;bottom:13px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:10}
+.nav button{background:#f5e6d8dd;color:#6a1127;border:0;border-radius:30px;padding:9px 17px;font-size:1rem}
+.dots{position:fixed;top:13px;right:15px;z-index:10;font-size:.8rem;letter-spacing:3px;color:#f4c5c8}
+@media(max-width:560px){.gifts{gap:7px}.gift{padding:15px 4px;min-height:125px}.gift span{font-size:2.2rem}.polaroids{gap:8px}.polaroid{padding:6px 6px 22px}.polaroid img{height:125px}.letter{padding:23px 18px}.camera-screen{min-height:210px}.wishes{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="dots" id="dots">01 / 08</div>
+
+<section class="page active" id="p0"><div class="inner">
+  <div class="eyebrow">A little time capsule · 2026</div>
+  <h1>Our <em>2026</em> recap</h1>
+  <div class="vinyl"><div class="label">Aru<br>♡<br>Manni</div></div>
+  <p class="subtitle">these memories make me smile</p>
+  <button class="btn light" onclick="go(1)">Start our recap →</button>
+</div></section>
+
+<section class="page" id="p1"><div class="inner">
+  <div class="eyebrow">Three little gifts from our year</div>
+  <h1>Pick a <em>surprise</em></h1>
+  <div class="gifts">
+    <button class="gift" onclick="go(2)"><span>📸</span><p>the memories</p></button>
+    <button class="gift" onclick="go(3)"><span>📼</span><p>our song</p></button>
+    <button class="gift" onclick="go(4)"><span>💌</span><p>a message for you</p></button>
+  </div>
+  <p class="counter">0 of 3 opened — open all three ♡</p>
+  <button class="btn" onclick="go(2)">Let's begin →</button>
+</div></section>
+
+<section class="page" id="p2"><div class="inner">
+  <div class="eyebrow">The memories · 2026</div>
+  <h1>Our most <em>precious</em> moments</h1>
+  <div class="polaroids">
+    <div class="polaroid"><img src="photos/memory1.jpg" alt="Our first date"><span>01 · Our first date ♡</span></div>
+    <div class="polaroid"><img src="photos/memory2.jpg" alt="My fav one"><span>02 · My fav one ♡</span></div>
+    <div class="polaroid"><img src="photos/memory3.jpg" alt="A favourite day"><span>03 · Just us ♡</span></div>
+  </div>
+  <p class="subtitle">Every picture holds a little piece of us.</p>
+  <button class="btn" onclick="go(3)">Next surprise →</button>
+</div></section>
+
+<section class="page" id="p3"><div class="inner">
+  <div class="eyebrow">Our song · 2026</div>
+  <h1>Our song of <em>2026</em></h1>
+  <p class="subtitle">The one that takes me back to us</p>
+  <div class="song-card">
+    <!-- Elvis Presley - Can't Help Falling In Love (Official Audio) -->
+    <iframe id="songFrame" src="https://www.youtube-nocookie.com/embed/vGJTaP6anOU" title="Elvis Presley - Can't Help Falling In Love" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <div class="song-title">Our song ♡</div>
+  </div>
+  <button class="btn" onclick="go(4)">A message for you →</button>
+</div></section>
+
+<section class="page" id="p4"><div class="inner">
+  <div class="eyebrow">A message for you · in words</div>
+  <h1>Words I <em>meant</em> to say</h1>
+  <div class="letter">
+    <h2>From my heart ♡</h2>
+    <p>My Aru,</p>
+    <p>12th July 2026 — I messaged you asking for the font of the story, and honestly, that was one of the best decisions ever.</p>
+    <p>There were so many ups and downs in both our lives. We were confused, figuring things out, and sometimes everything felt uncertain. But one thing was always clear: we loved each other. And love is always stronger.</p>
+    <p>On 1st October 2026, we finally became official. You became my boyfriend, and even though it was long distance, my heart felt so sure about us. I kept longing to meet you, hug you, talk face to face and just be beside you.</p>
+    <p>And then 30th October finally came. Meeting you felt so peaceful. Being in your arms felt like a place I could stay forever. Every date, every little outing and every memory after that became something I want to keep close to my heart.</p>
+    <p>Now we're doing long distance again, missing each other every day, but still standing strong. I hope we keep choosing each other through all the miles and all the years ahead.</p>
+    <p>Thank you for being my favourite person and for making ordinary moments feel special. I love you, Manni. Here's to so much more of us.</p>
+    <p style="text-align:right;font:1.5rem Caveat">Yours, Manni ♡</p>
+  </div>
+  <button class="btn" onclick="go(5)">Next memory →</button>
+</div></section>
+
+<section class="page" id="p5"><div class="inner">
+  <div class="eyebrow">A message for you · in photos</div>
+  <h1>Moments I never want to <em>forget</em></h1>
+  <div class="camera">
+    <div class="camera-screen" id="cameraScreen"><img id="cameraImage" src="camera/photo1.jpg" alt="Our camera memory"></div>
+    <div class="camera-controls">
+      <button class="round" onclick="previousMemory()" aria-label="Previous memory">‹</button>
+      <span id="cameraCount" class="small">01 / 05</span>
+      <button class="round" onclick="nextMemory()" aria-label="Next memory">›</button>
+    </div>
+  </div>
+  <p class="subtitle">Tap next to travel through our little memories.</p>
+  <button class="btn" onclick="go(6)">Our wishes →</button>
+</div></section>
+
+<section class="page" id="p6"><div class="inner">
+  <div class="eyebrow">Our 2027</div>
+  <h1>I made a <em>wish</em></h1>
+  <p class="subtitle">Three wishes for our 2027</p>
+  <div class="wish-heart" onclick="document.getElementById('wishText').hidden=false" role="button" aria-label="Open wishes">♥</div>
+  <p class="subtitle">Tap the heart to open them</p>
+  <div class="wishes" id="wishText" hidden>
+    <div class="wish">Both of us get the jobs we've been working so hard for.</div>
+    <div class="wish">More trips, more dates and finally getting to travel together.</div>
+    <div class="wish">Growing individually and together, and one day living in the same place.</div>
+  </div>
+  <button class="btn" onclick="go(7)">One last thing →</button>
+</div></section>
+
+<section class="page" id="p7"><div class="inner">
+  <div class="eyebrow">Aru ♡ Manni · 2027</div>
+  <h1>Here's to <em>2027</em></h1>
+  <p class="subtitle">My wishes for us</p>
+  <div class="wishes">
+    <div class="wish">A year full of happiness for you.</div>
+    <div class="wish">May we always stand beside each other.</div>
+    <div class="wish">More blurry selfies and spontaneous adventures.</div>
+    <div class="wish">More milestones, more memories, more us.</div>
+  </div>
+  <div class="signature">Aru <span style="color:#ff6b91">♥</span> Manni</div>
+  <p class="subtitle">No matter the distance, always you.</p>
+  <button class="btn light" onclick="go(0)">↻ Watch again</button>
+</div></section>
+
+<div class="nav"><button onclick="go(current-1)">← Back</button><button onclick="go(current+1)">Next →</button></div>
+<script>
+let current=0;
+const total=8;
+function go(n){
+  current=Math.max(0,Math.min(total-1,n));
+  document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===current));
+  document.getElementById('dots').textContent=String(current+1).padStart(2,'0')+' / 08';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const memories=['camera/photo1.jpg','camera/photo2.jpg','camera/photo3.jpg','camera/photo4.jpg','camera/photo5.jpg','camera/photo6.jpg','camera/photo7.jpg','camera/photo8.jpg','camera/photo9.jpg','camera/photo10.jpg'];
+let memoryIndex=0;
+function showMemory(){
+  const path=memories[memoryIndex];
+  const screen=document.getElementById('cameraScreen');
+  const isVideo=/\.(mp4|webm|ogg)$/i.test(path);
+  screen.innerHTML=isVideo
+    ? '<video controls playsinline src="'+path+'"></video>'
+    : '<img id="cameraImage" src="'+path+'" alt="Our camera memory">';
+  document.getElementById('cameraCount').textContent=String(memoryIndex+1).padStart(2,'0')+' / '+String(memories.length).padStart(2,'0');
+}
+function nextMemory(){memoryIndex=(memoryIndex+1)%memories.length;showMemory()}
+function previousMemory(){memoryIndex=(memoryIndex-1+memories.length)%memories.length;showMemory()}
+</script>
+</body>
+</html>
